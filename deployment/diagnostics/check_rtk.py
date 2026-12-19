@@ -62,8 +62,12 @@ for service in ['kos', 'arducopter', 'mavproxy']:
     rc, logs = command(base + ['logs', '--no-color', '--timestamps', '--since', run['started_at_utc'], service])
     automated_evidence.append(save(service+'.log', logs))
     if service == 'kos':
-        checks['kos_ready_to_arm'] = rc == 0 and 'Ready to arm' in logs
-        rc, processes = command(['docker', 'top', cid, '-eo', 'args']) if cid else (1, 'Нет контейнера KOS')
+        runtime_logs = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', logs)
+        # CMake выводит исходную строку в warning: это ещё не готовность работающего KOS.
+        checks['kos_ready_to_arm'] = rc == 0 and bool(re.search(
+            r'\[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\]\[info\]\[Flight Controller\] Ready to arm\r?$',
+            runtime_logs, re.MULTILINE))
+        rc, processes = command(['docker', 'top', cid, '-eo', 'pid,args']) if cid else (1, 'Нет контейнера KOS')
         automated_evidence.append(save('kos-processes.txt', processes))
         checks['qemu_running'] = rc == 0 and 'qemu-system-aarch64' in processes
         checks['kos_image_present'] = any(p.is_file() and p.stat().st_size > 0 for p in (home/'runtime/kos/build').rglob('kos-qemu-image'))

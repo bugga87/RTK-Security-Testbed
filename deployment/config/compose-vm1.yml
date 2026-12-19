@@ -29,7 +29,7 @@ services:
     logging: *logging
   mavproxy:
     image: ${RTK_IMAGE:?}
-    command: ["mavproxy.py", "--out", "172.28.5.254:14550", "--out", "172.28.5.254:14552", "--master", "tcp:172.28.0.2:5760", "--sitl", "172.28.0.2:5501", "--logfile", "/home/user/mavproxy/mav.tlog", "--daemon"]
+    command: ["mavproxy.py", "--out", "172.28.5.254:14550", "--out", "172.28.5.254:14552", "--out", "172.28.5.254:14553", "--master", "tcp:172.28.0.2:5760", "--sitl", "172.28.0.2:5501", "--logfile", "/home/user/mavproxy/mav.tlog", "--daemon"]
     working_dir: /home/user/mavproxy
     depends_on: [arducopter]
     volumes:
