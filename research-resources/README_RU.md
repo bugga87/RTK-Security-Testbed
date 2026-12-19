@@ -38,3 +38,42 @@ Git blob SHA исходного и сохранённого файла сопо�
 - Зафиксированы коммиты разработки, а не проверенные стабильные релизы. Для PyMC в сохранённом pyproject.toml требуется Python >=3.12; совместимость с Python 3.11 не подтверждена. Версии для автономного рабочего места следует подбирать отдельно.
 - Для полноценного архива потребуются исходные архивы или Git-клоны, полный комплект лицензий зависимостей, установочные пакеты и проверка автономной установки. Никакие зависимости здесь не устанавливались.
 - Не публиковать закрытые материалы, локальные журналы, ключи или сторонние SDK без разрешения.
+
+
+## Дополнение: выборочные файлы стабильных версий (20.12.2026)
+
+Добавлено 20 оригинальных файлов. Общий объём фонда: 34 сторонних файла и данный каталог, 7 уникальных проектов. Версии ниже выбраны для дальнейшей проверки на Python 3.11; заявленные минимальные требования не исключают несовместимость зависимостей. Это частичные копии, а не установочные комплекты. Все 20 идентификаторов Git blob после записи совпали с источником.
+
+| Проект и версия | Исходный коммит | Лицензия | Требование Python по метаданным | Файлов |
+|---|---|---|---|---:|
+| [lmfit/uncertainties 3.2.3](releases/lmfit/uncertainties/3.2.3) | [814e068](https://github.com/lmfit/uncertainties/tree/814e068d534a0fc4700c08984a7a0f7d67da688f) | BSD 3-Clause | >=3.8 | 7 |
+| [networkx/networkx 3.4.2](releases/networkx/networkx/3.4.2) | [2acf159](https://github.com/networkx/networkx/tree/2acf1590f82757c01a57b81b8c5dfb79e60aa416) | BSD 3-Clause | >=3.10 | 5 |
+| [pymc-devs/pymc 5.25.1](releases/pymc-devs/pymc/5.25.1) | [5d4c33c](https://github.com/pymc-devs/pymc/tree/5d4c33cf19626502bd8035d5acc36b4980fca731) | Apache 2.0; см. LICENSE | >=3.10 (setup.py) | 4 |
+| [scipy/scipy 1.15.3](releases/scipy/scipy/1.15.3) | [e29dcb6](https://github.com/scipy/scipy/tree/e29dcb65a2040f04819b426a04b60d44a8f69c04) | BSD 3-Clause | >=3.10 | 4 |
+
+### Идентификаторы исходных файлов
+
+| Сохранённый файл | Git blob SHA | Совпадение |
+|---|---|---|
+| [lmfit/uncertainties/3.2.3/LICENSE.txt](releases/lmfit/uncertainties/3.2.3/LICENSE.txt) | `a5ed3c135bb01c19f3ed3699b69ec903f01200df` | да |
+| [lmfit/uncertainties/3.2.3/README.rst](releases/lmfit/uncertainties/3.2.3/README.rst) | `3089a4b656cad73065c32d9a679b04fe3a3b2d0e` | да |
+| [lmfit/uncertainties/3.2.3/pyproject.toml](releases/lmfit/uncertainties/3.2.3/pyproject.toml) | `e552acb1f2f2d46b5f138de87a8e0ba44c958313` | да |
+| [lmfit/uncertainties/3.2.3/uncertainties/__init__.py](releases/lmfit/uncertainties/3.2.3/uncertainties/__init__.py) | `7b4fc17be6eb80ab46fe5ba3e2ea71d83128f84a` | да |
+| [lmfit/uncertainties/3.2.3/uncertainties/core.py](releases/lmfit/uncertainties/3.2.3/uncertainties/core.py) | `f82db34304a7ec118d09963cf0c4ad5d19f8af67` | да |
+| [lmfit/uncertainties/3.2.3/uncertainties/umath.py](releases/lmfit/uncertainties/3.2.3/uncertainties/umath.py) | `92d81367f1cd1313ef22e5a5d30aacdbf6d3b68e` | да |
+| [lmfit/uncertainties/3.2.3/uncertainties/unumpy/core.py](releases/lmfit/uncertainties/3.2.3/uncertainties/unumpy/core.py) | `ddfbf5efa9224dc10ceefa2ff74778069f1a22d9` | да |
+| [networkx/networkx/3.4.2/LICENSE.txt](releases/networkx/networkx/3.4.2/LICENSE.txt) | `100b4bffb00abd785f61fca42fea2ab74a70d7f7` | да |
+| [networkx/networkx/3.4.2/README.rst](releases/networkx/networkx/3.4.2/README.rst) | `035aa9c69f0eddcc6739e36d033a7c5381666517` | да |
+| [networkx/networkx/3.4.2/pyproject.toml](releases/networkx/networkx/3.4.2/pyproject.toml) | `18710f578d621febd844e04b6e6d23ce9d2b1fb2` | да |
+| [networkx/networkx/3.4.2/examples/basic/plot_simple_graph.py](releases/networkx/networkx/3.4.2/examples/basic/plot_simple_graph.py) | `fcd7caf6ba0ddadbc22b6509b750912eb9229fc6` | да |
+| [networkx/networkx/3.4.2/examples/drawing/plot_weighted_graph.py](releases/networkx/networkx/3.4.2/examples/drawing/plot_weighted_graph.py) | `0d9890c424d8a3bf636132558d35643f1cac7b45` | да |
+| [pymc-devs/pymc/5.25.1/LICENSE](releases/pymc-devs/pymc/5.25.1/LICENSE) | `8a53247c40c863c3abb13c2e9fb059af7c1e0e47` | да |
+| [pymc-devs/pymc/5.25.1/README.rst](releases/pymc-devs/pymc/5.25.1/README.rst) | `cec9cf4d56f18d04c021721e78a90845fa6bf2a9` | да |
+| [pymc-devs/pymc/5.25.1/pyproject.toml](releases/pymc-devs/pymc/5.25.1/pyproject.toml) | `779a4e98d6edfb8ebfd5551031ffa94511e86392` | да |
+| [pymc-devs/pymc/5.25.1/setup.py](releases/pymc-devs/pymc/5.25.1/setup.py) | `30e50981c3a3fc226d5a9833993e62f68c0247a8` | да |
+| [scipy/scipy/1.15.3/LICENSE.txt](releases/scipy/scipy/1.15.3/LICENSE.txt) | `117117616e806a9bb960b1f32a552c8c912b0497` | да |
+| [scipy/scipy/1.15.3/README.rst](releases/scipy/scipy/1.15.3/README.rst) | `84001ad56c21b1148935da3c40e046a82f25fff4` | да |
+| [scipy/scipy/1.15.3/pyproject.toml](releases/scipy/scipy/1.15.3/pyproject.toml) | `0cf5122d85454f2d04eb593d0c078040d187e922` | да |
+| [scipy/scipy/1.15.3/doc/source/tutorial/stats/analysing_one_sample.rst](releases/scipy/scipy/1.15.3/doc/source/tutorial/stats/analysing_one_sample.rst) | `40935a7f85454f99eb62d7ca1cf338c05033d5e4` | да |
+
+Назначение: uncertainties — распространение неопределённости измерений; NetworkX — графы и их визуализация; PyMC — вероятностная статистика; SciPy — численные и статистические методы. Для будущей автономной установки нужно отдельно скачать полные исходники и бинарные пакеты с транзитивными зависимостями, проверить лицензии, зафиксировать SHA-256 и выполнить тест установки без сети. Ссылки на внешние ресурсы в скопированных README не являются локальными копиями.
