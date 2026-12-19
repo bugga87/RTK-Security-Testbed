@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "algorithm": "git-blob-sha1",
+  "source": "README_RU.md",
+  "files": [
+    {
+      "path": "upstream/pytest-dev/pytest/LICENSE",
+      "git_blob_sha1": "c3f1657fce94589bd1ec7cead810639047f3d359"
+    },
+    {
+      "path": "upstream/pytest-dev/pytest/README.rst",
+      "git_blob_sha1": "ae990f45ccb4d011407fdd5424719b6a70099fcc"
+    },
+    {
+      "path": "upstream/pytest-dev/pytest/doc/en/getting-started.rst",
+      "git_blob_sha1": "47f5b8f09121fe76b40fe3823e1aa7a597502526"
+    },
+    {
+      "path": "upstream/pytest-dev/pytest/doc/en/how-to/parametrize.rst",
+      "git_blob_sha1": "5de284727054632898135ab4b71e3f465cf08de5"
+    },
+    {
+      "path": "upstream/pytest-dev/pytest/pyproject.toml",
+      "git_blob_sha1": "d95d863768c860cb716380965e9faaf7cb52cae9"
+    },
+    {
+      "path": "upstream/RDFLib/rdflib/LICENSE",
+      "git_blob_sha1": "4972574c7b888f820f3f3e3ee50f06e05f7d4849"
+    },
+    {
+      "path": "upstream/RDFLib/rdflib/README.md",
+      "git_blob_sha1": "104ec2a113b5adb1b88fcc5005255ed2e7689f97"
+    },
+    {
+      "path": "upstream/RDFLib/rdflib/examples/prepared_query.py",
+      "git_blob_sha1": "a297bcbe9e6ba4242ce7c838af5bffa790eb1f4c"
+    },
+    {
+      "path": "upstream/RDFLib/rdflib/pyproject.toml",
+      "git_blob_sha1": "f6a37b0ed2f234282644bd857cd032a3a8adc683"
+    },
+    {
+      "path": "upstream/pymc-devs/pymc/LICENSE",
+      "git_blob_sha1": "8a53247c40c863c3abb13c2e9fb059af7c1e0e47"
+    },
+    {
+      "path": "upstream/pymc-devs/pymc/README.rst",
+      "git_blob_sha1": "42d134552988716f325201c171b8b0280c5fdb00"
+    },
+    {
+      "path": "upstream/pymc-devs/pymc/pyproject.toml",
+      "git_blob_sha1": "bb018658093e4610a33648bcd20043c06cfc0123"
+    },
+    {
+      "path": "upstream/PlotJuggler/PlotJuggler/LICENSE",
+      "git_blob_sha1": "d0a1fa1482eea82e19510e7920cbe3a03e41f691"
+    },
+    {
+      "path": "upstream/PlotJuggler/PlotJuggler/README.md",
+      "git_blob_sha1": "0d06e385e283561f64da21f5741f928933a4e49a"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/LICENSE.txt",
+      "git_blob_sha1": "a5ed3c135bb01c19f3ed3699b69ec903f01200df"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/README.rst",
+      "git_blob_sha1": "3089a4b656cad73065c32d9a679b04fe3a3b2d0e"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/pyproject.toml",
+      "git_blob_sha1": "e552acb1f2f2d46b5f138de87a8e0ba44c958313"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/uncertainties/__init__.py",
+      "git_blob_sha1": "7b4fc17be6eb80ab46fe5ba3e2ea71d83128f84a"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/uncertainties/core.py",
+      "git_blob_sha1": "f82db34304a7ec118d09963cf0c4ad5d19f8af67"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/uncertainties/umath.py",
+      "git_blob_sha1": "92d81367f1cd1313ef22e5a5d30aacdbf6d3b68e"
+    },
+    {
+      "path": "releases/lmfit/uncertainties/3.2.3/uncertainties/unumpy/core.py",
+      "git_blob_sha1": "ddfbf5efa9224dc10ceefa2ff74778069f1a22d9"
+    },
+    {
+      "path": "releases/networkx/networkx/3.4.2/LICENSE.txt",
+      "git_blob_sha1": "100b4bffb00abd785f61fca42fea2ab74a70d7f7"
+    },
+    {
+      "path": "releases/networkx/networkx/3.4.2/README.rst",
+      "git_blob_sha1": "035aa9c69f0eddcc6739e36d033a7c5381666517"
+    },
+    {
+      "path": "releases/networkx/networkx/3.4.2/pyproject.toml",
+      "git_blob_sha1": "18710f578d621febd844e04b6e6d23ce9d2b1fb2"
+    },
+    {
+      "path": "releases/networkx/networkx/3.4.2/examples/basic/plot_simple_graph.py",
+      "git_blob_sha1": "fcd7caf6ba0ddadbc22b6509b750912eb9229fc6"
+    },
+    {
+      "path": "releases/networkx/networkx/3.4.2/examples/drawing/plot_weighted_graph.py",
+      "git_blob_sha1": "0d9890c424d8a3bf636132558d35643f1cac7b45"
+    },
+    {
+      "path": "releases/pymc-devs/pymc/5.25.1/LICENSE",
+      "git_blob_sha1": "8a53247c40c863c3abb13c2e9fb059af7c1e0e47"
+    },
+    {
+      "path": "releases/pymc-devs/pymc/5.25.1/README.rst",
+      "git_blob_sha1": "cec9cf4d56f18d04c021721e78a90845fa6bf2a9"
+    },
+    {
+      "path": "releases/pymc-devs/pymc/5.25.1/pyproject.toml",
+      "git_blob_sha1": "779a4e98d6edfb8ebfd5551031ffa94511e86392"
+    },
+    {
+      "path": "releases/pymc-devs/pymc/5.25.1/setup.py",
+      "git_blob_sha1": "30e50981c3a3fc226d5a9833993e62f68c0247a8"
+    },
+    {
+      "path": "releases/scipy/scipy/1.15.3/LICENSE.txt",
+      "git_blob_sha1": "117117616e806a9bb960b1f32a552c8c912b0497"
+    },
+    {
+      "path": "releases/scipy/scipy/1.15.3/README.rst",
+      "git_blob_sha1": "84001ad56c21b1148935da3c40e046a82f25fff4"
+    },
+    {
+      "path": "releases/scipy/scipy/1.15.3/pyproject.toml",
+      "git_blob_sha1": "0cf5122d85454f2d04eb593d0c078040d187e922"
+    },
+    {
+      "path": "releases/scipy/scipy/1.15.3/doc/source/tutorial/stats/analysing_one_sample.rst",
+      "git_blob_sha1": "40935a7f85454f99eb62d7ca1cf338c05033d5e4"
+    }
+  ]
+}
