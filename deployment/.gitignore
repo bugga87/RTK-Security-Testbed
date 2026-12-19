@@ -1,0 +1,20 @@
+# Локальные данные стенда не публикуются.
+*.deb
+*.iso
+*.vdi
+*.vbox*
+*.sav
+*.log
+*.tlog*
+*.pcap*
+*.key
+*.pem
+*.password*
+*.credential*
+.env
+.env.*
+logs/
+runtime/
+reports/
+private/
+__pycache__/

@@ -1,0 +1,20 @@
+{
+  "SchemaVersion": 1,
+  "Name": "VM1_RTK_KOS",
+  "LabRoot": "C:\\RTK_LAB",
+  "BaseFolder": "C:\\RTK_LAB\\VM",
+  "OSType": "Ubuntu22_LTS_64",
+  "CPUs": 6,
+  "MemoryMB": 8192,
+  "VRAMMB": 128,
+  "DiskMB": 102400,
+  "MinimumFreeDiskGB": 130,
+  "StartMemoryReserveMB": 1024,
+  "GraphicsController": "vmsvga",
+  "Firmware": "BIOS",
+  "Network": "nat",
+  "IsoFileName": "ubuntu-22.04.5-desktop-amd64.iso",
+  "IsoSHA256": "bfd1cee02bc4f35db939e69b934ba49a39a378797ce9aee20f6e3e3e728fefbf",
+  "SourceCommit": "a8e72530bb3ea70bd44fb0a90b2c89fa0080b8f9",
+  "ManagedMarker": "RTK-VM1-deployment-v1"
+}

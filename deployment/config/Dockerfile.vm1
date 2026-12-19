@@ -1,0 +1,27 @@
+# SDK остаётся локально и не публикуется вместе с образом.
+FROM cr.yandex/mirror/ubuntu:22.04
+ARG RTK_UID=1000
+ARG RTK_GID=1000
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH="/opt/KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166/toolchain/bin:/home/user/.local/bin:${PATH}"
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    net-tools python3 python3-dev python3-pip python3-serial python3-future python3-numpy \
+    python3-opencv python3-wxgtk4.0 python3-matplotlib python3-lxml python3-pygame \
+    sudo curl tar expect build-essential device-tree-compiler parted fdisk dosfstools jq \
+    ca-certificates && \
+    groupadd --gid "$RTK_GID" user && useradd --uid "$RTK_UID" --gid "$RTK_GID" --create-home --shell /bin/bash user && \
+    printf 'user ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/rtk-user && chmod 0440 /etc/sudoers.d/rtk-user
+COPY KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166_ru.deb /tmp/sdk.deb
+RUN apt-get install -y /tmp/sdk.deb && rm /tmp/sdk.deb && \
+    printf '%s\n' '/opt/KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166/toolchain/lib' \
+      '/opt/KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166/toolchain/x86_64-pc-linux-gnu/aarch64-kos/lib/' \
+      > /etc/ld.so.conf.d/KasperskyOS.conf && ldconfig
+# Кандидат фиксированной Python-конфигурации; совместимость должна быть проверена реальным запуском.
+RUN su -c 'python3 -m pip install --user --no-deps PyYAML==6.0.1 pymavlink==2.4.41 MAVProxy==1.8.70' user
+COPY --chown=user:user ardupilot /home/user/ardupilot
+COPY --chown=user:user kos /home/user/kos
+COPY --chown=user:user tests /home/user/tests
+RUN mkdir -p /home/user/mavproxy && chown user:user /home/user/mavproxy
+USER user
+WORKDIR /home/user
+CMD ["bash"]
