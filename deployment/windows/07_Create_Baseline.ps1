@@ -11,7 +11,10 @@ try {
     $report = Get-Content -LiteralPath $reportFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($report.schema_version -ne 1 -or $report.vm_name -ne $config.Name -or $report.source_commit -ne $config.SourceCommit) { throw 'Отчёт относится к другой схеме, ВМ или версии исходного проекта.' }
     if ($report.automated_passed -cne $true -or $report.overall_passed -cne $true) { throw 'Полная приёмка не пройдена. Одного наличия контейнеров недостаточно.' }
-    $checked = [DateTimeOffset]::Parse($report.checked_at_utc,[Globalization.CultureInfo]::InvariantCulture)
+    # PowerShell 7 может преобразовать ISO-строку JSON в DateTime автоматически.
+    if ($report.checked_at_utc -is [DateTimeOffset]) { $checked = $report.checked_at_utc }
+    elseif ($report.checked_at_utc -is [DateTime]) { $checked = [DateTimeOffset]$report.checked_at_utc }
+    else { $checked = [DateTimeOffset]::Parse($report.checked_at_utc,[Globalization.CultureInfo]::InvariantCulture) }
     $age = [DateTimeOffset]::UtcNow - $checked.ToUniversalTime()
     if ($age.TotalHours -gt 24 -or $age.TotalMinutes -lt -5) { throw 'Отчёт должен быть не старше 24 часов и не датирован будущим временем.' }
     if (-not $report.run_id) { throw 'В отчёте отсутствует идентификатор запуска.' }
@@ -33,13 +36,14 @@ try {
             if ((Get-FileHash -LiteralPath $evidencePath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $item.sha256) { throw "Не совпала контрольная сумма подтверждения: $($item.path)" }
         }
     }
-    $snapshots = @(Invoke-VBox -Arguments @('snapshot',$config.Name,'list','--machinereadable'))
+    $snapshots = @(Invoke-VBox -Arguments @('snapshot',$config.Name,'list','--machinereadable') -AllowEmptySnapshotList)
     if (@($snapshots | Where-Object { $_ -match '^SnapshotName[^=]*="BASELINE_RTK"$' }).Count -gt 0) { Write-Host 'BASELINE_RTK уже существует и не заменён.'; return }
     if ($info['VMState'] -ne 'poweroff') { throw 'Для согласованного снимка штатно выключите Ubuntu. Скрипт не останавливает и не сохраняет состояние включённой ВМ.' }
     $disk = Get-PSDrive -Name ([IO.Path]::GetPathRoot($config.BaseFolder).TrimEnd('\').TrimEnd(':'))
     if ($disk.Free -lt 30GB) { throw 'Для дальнейшего роста снимка нужен запас не менее 30 ГиБ.' }
     $hash = (Get-FileHash -LiteralPath $reportFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-    $description = "Приёмка VM1; commit=$($config.SourceCommit); run=$($report.run_id); report_sha256=$hash; UTC=$($report.checked_at_utc)"
+    $checkedUtc = $checked.UtcDateTime.ToString('o',[Globalization.CultureInfo]::InvariantCulture)
+    $description = "Приёмка VM1; commit=$($config.SourceCommit); run=$($report.run_id); report_sha256=$hash; UTC=$checkedUtc"
     Invoke-VBox -Arguments @('snapshot',$config.Name,'take','BASELINE_RTK','--description',$description) | Out-Host
     $receipt = [ordered]@{schema_version=1; created_at_utc=(Get-Date).ToUniversalTime().ToString('o'); vm_uuid=$info['UUID']; snapshot='BASELINE_RTK'; acceptance_sha256=$hash; source_commit=$config.SourceCommit}
     $receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $reports ("baseline_${stamp}.json")) -Encoding UTF8

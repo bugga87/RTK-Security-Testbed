@@ -16,7 +16,8 @@ function Get-VBoxPath {
 }
 
 function Invoke-VBox {
-    param([Parameter(Mandatory=$true)][string[]]$Arguments, [switch]$SuppressErrorDetails)
+    param([Parameter(Mandatory=$true)][string[]]$Arguments, [switch]$SuppressErrorDetails,
+          [switch]$AllowEmptySnapshotList)
     $oldPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'
@@ -24,6 +25,12 @@ function Invoke-VBox {
         $code = $LASTEXITCODE
     } finally { $ErrorActionPreference = $oldPreference }
     if ($code -ne 0) {
+        # VirtualBox 7.2 возвращает код 1 для корректного пустого списка снимков.
+        # Исключение ограничено точной командой и единственным известным ответом.
+        if ($AllowEmptySnapshotList -and $code -eq 1 -and $Arguments.Count -eq 4 -and
+            $Arguments[0] -ceq 'snapshot' -and $Arguments[2] -ceq 'list' -and
+            $Arguments[3] -ceq '--machinereadable' -and
+            ($output -join "`n").Trim() -ceq 'This machine does not have any snapshots') { return @() }
         if ($SuppressErrorDetails) { throw "VBoxManage завершился с кодом $code. Вывод скрыт, поскольку операция связана с учётными данными." }
         throw "VBoxManage ($($Arguments[0])) завершился с кодом ${code}: $($output -join [Environment]::NewLine)"
     }
@@ -131,9 +138,10 @@ function Assert-RtkConfiguration {
     $foundRoot = $false
     for ($depth=0; $depth -lt 64; $depth++) {
         $medium = @(Invoke-VBox -Arguments @('showmediuminfo','disk',$currentMedium)) -join "`n"
-        if ($medium -notmatch '(?m)^Storage format:\s+VDI\s*$' -or $medium -notmatch ('(?m)^Capacity:\s+' + $Config.DiskMB + '\s+MBytes\s*$') -or $medium -notmatch '(?m)^Format variant:\s+dynamic\b') {
-            throw 'В цепочке дисков ожидаются динамические VDI объёмом 102400 МиБ.'
+        if ($medium -notmatch '(?m)^Storage format:\s+VDI\s*$' -or $medium -notmatch ('(?m)^Capacity:\s+' + $Config.DiskMB + '\s+MBytes\s*$') -or $medium -notmatch '(?m)^Format variant:\s+(dynamic|differencing)\b') {
+            throw 'Ожидается исходный динамический VDI и его разностные диски объёмом 102400 МиБ.'
         }
+        $variant = $Matches[1]
         if ($medium -notmatch '(?m)^Location:\s+(.+?)\s*$') { throw 'Не удалось прочитать расположение VDI.' }
         $location = [IO.Path]::GetFullPath($Matches[1])
         if (-not $location.StartsWith($vmPrefix,[StringComparison]::OrdinalIgnoreCase)) { throw 'VDI находится вне собственного каталога VM1. Диски не изменены.' }
@@ -143,11 +151,11 @@ function Assert-RtkConfiguration {
         if ($medium -notmatch '(?m)^Parent UUID:\s+(.+?)\s*$') { throw 'Не удалось прочитать родителя VDI.' }
         $parent = $Matches[1]
         if ([string]::Equals($location,$expectedDisk,[StringComparison]::OrdinalIgnoreCase)) {
-            if ($parent -ne 'base') { throw 'Ожидаемый исходный VDI оказался разностным диском.' }
+            if ($parent -ne 'base' -or $variant -cne 'dynamic') { throw 'Ожидаемый исходный VDI не является динамическим базовым диском.' }
             $foundRoot = $true
             break
         }
-        if ($parent -notmatch '^[0-9a-fA-F-]{36}$') { throw 'Подключённый VDI не происходит от исходного диска VM1.' }
+        if ($variant -cne 'differencing' -or $parent -notmatch '^[0-9a-fA-F-]{36}$') { throw 'Подключённый VDI не является разностным потомком исходного диска VM1.' }
         $currentMedium = $parent
     }
     if (-not $foundRoot) { throw 'Не удалось подтвердить цепочку дисков до исходного VDI VM1.' }
