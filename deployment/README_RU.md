@@ -15,6 +15,7 @@
 | `ubuntu/05_Run_RTK.sh` | Штатный запуск с отдельными журналами |
 | `ubuntu/06_Check_RTK.sh` | Автоматическая диагностика и отчёт приёмки |
 | `windows/07_Create_Baseline.ps1` | Снимок `BASELINE_RTK` после приёмки |
+| `windows/08_Download_SDK.ps1` | Загрузка точного русского SDK из официального архива с проверкой SHA-256 |
 | `config/` | Параметры ВМ и развёртывания |
 | `diagnostics/` | Описание локального сбора результатов |
 
@@ -79,7 +80,9 @@ bash ubuntu/03_Install_Dependencies.sh
 
 ## Шаг 4. SDK и проект
 
-Получите из разрешённого источника пакет `KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166_ru.deb`, соблюдая условия его лицензии, и разместите его в Ubuntu. Комплект не распространяет SDK и не заменяет его новой версией. Точная команда с параметром пути приведена в [инструкции Ubuntu](docs/UBUNTU_RU.md).
+Скачать точный пакет на Windows можно командой `.\windows\08_Download_SDK.ps1` из каталога `deployment`. Скрипт сохраняет `KasperskyOS-Community-Edition-RaspberryPi4b-1.3.0.166_ru.deb` в `C:\RTK_LAB\installers`, проверяет опубликованную SHA-256 `5278c35f4085f21e10c9386341d1d8a23795f2ae965a8257e1a4b224ad3dec94` и не перезаписывает существующий файл с другой суммой. Источник версии, ссылки и суммы — [официальный API Kaspersky](https://api-router.kaspersky-labs.com/downloads/search/v5/b2b?sites=https%3A%2F%2Fos.kaspersky.ru&sites=https%3A%2F%2Fos.kaspersky.com&productcode=5295222). Перед использованием ознакомьтесь с [лицензионным соглашением версии 1.3.0.166](https://products.s.kaspersky-labs.com/special/KasperskyOSCommunityEdition/1.3.0.166/russian-20250203_151341/3936373932387c44454c7c4e554c4c/EULA.ru.txt).
+
+Разместите полученный пакет в Ubuntu, соблюдая условия его лицензии. Комплект не распространяет SDK и не заменяет его новой версией. Точная команда с параметром пути приведена в [инструкции Ubuntu](docs/UBUNTU_RU.md).
 
 Развёртывание закрепляет исходный Git SHA, строит образ симулятора и проект KasperskyOS отдельно от запуска. Сохраняются хеш SDK, версии и журналы. SITL берётся из поставленного бинарного файла репозитория; это не подтверждает самостоятельную сборку исходников ArduPilot.
 
