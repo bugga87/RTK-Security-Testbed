@@ -1,0 +1,7 @@
+model,soc,ram_candidate_gb,source,status
+Vontar X3,S905X3,4,https://github.com/ophub/amlogic-s9xxx-armbian,community-listed-not-tested
+HK1 Box,S905X3,4,https://github.com/ophub/amlogic-s9xxx-armbian,community-listed-not-tested
+TOX1,S905X3,4,https://github.com/ophub/amlogic-s9xxx-armbian,community-listed-not-tested
+X96 Max Plus,S905X3,4,https://github.com/ophub/amlogic-s9xxx-armbian,community-listed-not-tested
+H96 Max RK3318,RK3318,2-4,https://forum.armbian.com/topic/26978-csc-armbian-for-rk3318rk3328-tv-box-boards/,revision-dependent-not-tested
+Raspberry Pi 4,BCM2711,4,https://www.raspberrypi.com/products/raspberry-pi-4-model-b/,reference-platform-not-tested
