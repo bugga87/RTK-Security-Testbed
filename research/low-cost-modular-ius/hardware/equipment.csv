@@ -1,0 +1,21 @@
+item_ru,item_en,quantity,priority,acceptance
+ТВ-приставка,TV box,1,required,Confirm SoC PCB revision RAM and storage
+Совместимый штатный БП,Compatible power adapter,1,required,Match voltage polarity connector and current rating
+microSD 32-64 ГБ,MicroSD 32-64 GB,2,required,Verify actual capacity and integrity
+USB накопитель,USB storage,1,required,External boot only when supported
+Кардридер,Card reader,1,required,Read and verify written images
+Кабель Ethernet, Ethernet cable,1,required,Known good cable
+HDMI кабель и экран,HDMI cable and display,1,optional,Initial local diagnostics
+USB клавиатура,USB keyboard,1,optional,Initial local diagnostics
+Радиатор и термопрокладка,Heatsink and thermal pad,1,optional,No contact with exposed electrical conductors
+Мультиметр,Multimeter,1,required,Check rated low voltage supply
+Измеритель мощности,Power meter,1,required,Record measurement point and accuracy
+USB-TTL адаптер,USB-TTL adapter,1,optional,Verify logic level and pinout before connecting
+Антистатический коврик,ESD mat,1,optional,Safe board handling
+Учебная макетная плата,Breadboard,1,optional,Low voltage isolated tabletop exercises
+ESP32 dev board,ESP32 development board,1,optional,LED and sensor classroom exercises
+Светодиоды и резисторы,LEDs and resistors,1 set,optional,Safe current limited test loads
+Датчик температуры,Temperature sensor,1,optional,Stationary data acquisition
+USB UVC камера,USB UVC camera,1,optional,Stationary test chart only
+Коммутационные провода,Jumper wires,1 set,optional,Verify connector and voltage
+Учебное шасси,Educational chassis,1,optional,Separate classroom demonstrator; unpowered during computing tests
