@@ -1,26 +1,19 @@
-# Киберимунный автономный квадрокоптер
+English | [Русский](README_RU.md)
 
-Проект представляет собой набор инструментов и решений для создания киберимунного автономного квадрокоптера. Состоит из [ОрВД](orvd) и [наземной станции](planner), [прошивки для квадрокоптера](ardupilot), [симулятора](ardupilot), [модуля безопасности](kos), [документации](docs).
+# RTK Security Testbed
 
-Содержание репозитория:
+Experimental robotic systems simulation environment. The public profile is intended for normal virtual simulation, not physical equipment control.
 
-- [/ardupilot](ardupilot) - прошивка для квадрокоптера и симулятор
-- [/docs](docs) - документация
-- [/kos](kos) - модуль безопасности
-- [/orvd](orvd) - Система организации воздушного движения
-- [/planner](planner) - APM Planner 2 под Linux (наземная станция)
-- [/tests](tests) - тесты проекта
+## Documentation
 
-## Квалификация
+- [Getting started](docs/en/QUICK_START.md)
+- [Deployment guide (Russian)](deployment/README_RU.md)
+- [Compatibility notes (Russian)](deployment/docs/COMPATIBILITY_RU.md)
+- [Ubuntu guide (Russian)](deployment/docs/UBUNTU_RU.md)
+- [Original upstream README (Russian)](docs/UPSTREAM_README_RU.md)
 
-Читайте об условиях квалификации в [документе](docs/QUALIFICATION.md) - [Квалификация](docs/QUALIFICATION.md).
+## Status and provenance
 
-## Документация
+Deployment is under validation. Independent end-to-end reproducibility and internet-free installation have not been established. The original [MIT license](LICENSE) and cyberimmunity-edu attribution are preserved. The SDK is separately licensed.
 
-- [Быстрый старт](docs/QUICK_START.md) - инструкция для быстрого запуска проекта (установка, настройка, запуск).
-- [API](docs/API.md) - программный интерфейс модуля безопасности.
-- [Архитектура](docs/ARCHITECTURE.md) - архитектурные диаграмы, помогающие понять проект.
-- [Инструменты](docs/TOOLS.md) - описание инструментов, входящих в решение, и полезные материалы по работе с ними.
-- [Соревнования](docs/COMPETITION.md) - описание соревнований для участников **Регионального этапа инженерных соревнований по киберимунной автономности 2025 в Москве**.
-- [Критерии оценки команд на соревнованиях](docs/ASSESSMENT.md) - критерии оценки, используемые на Региональном этапе инженерных соревнований по киберимунной автономности 2025 в Москве.
-- [Квалификация](docs/QUALIFICATION.md) - квалификационное задание для участников **Регионального этапа инженерных соревнований по киберимунной автономности 2025 в Москве**.
+The deployment branch contains deployment tooling; research-resources contains a separate scientific software archive. Do not publish local logs, credentials or restricted materials.
